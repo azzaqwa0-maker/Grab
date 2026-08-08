@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriverGo Simulator v2</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+:root{
+    --bg:#eef2f7;
+    --card:#fff;
+    --text:#17202a;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --green:#16a34a;
+    --green2:#22c55e;
+    --red:#dc2626;
+    --orange:#f59e0b;
+    --blue:#2563eb;
+    --dark:#111827;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+body.dark{
+    --bg:#0b1120;
+    --card:#111827;
+    --text:#f3f4f6;
+    --muted:#9ca3af;
+    --border:#263244;
+}
+
+.app{
+    max-width:440px;
+    min-height:100vh;
+    margin:auto;
+    background:var(--bg);
+    overflow:hidden;
+}
+
+/* HEADER */
+
+header{
+    background:var(--dark);
+    color:white;
+    padding:18px;
+}
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:800;
+}
+
+.header-buttons{
+    display:flex;
+    gap:7px;
+}
+
+.icon-btn{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:0;
+    background:#273142;
+    color:white;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.status-online{
+    background:#16a34a;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.status-offline{
+    background:#dc2626;
+}
+
+/* BALANCE */
+
+.balance-box{
+    margin-top:20px;
+}
+
+.balance-box small{
+    color:#aeb6c4;
+}
+
+.balance{
+    font-size:30px;
+    font-weight:800;
+    margin-top:4px;
+}
+
+/* CONTENT */
+
+.content{
+    padding:15px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:12px 7px;
+    text-align:center;
+}
+
+.stat b{
+    display:block;
+    font-size:16px;
+}
+
+.stat small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* MAP */
+
+.map{
+    height:205px;
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    margin-bottom:15px;
+    background:
+        linear-gradient(25deg,transparent 45%,#d1d5db 46%,#d1d5db 49%,transparent 50%),
+        linear-gradient(110deg,transparent 48%,#cbd5e1 49%,#cbd5e1 51%,transparent 52%),
+        linear-gradient(75deg,transparent 40%,#d8dee7 41%,#d8dee7 43%,transparent 44%),
+        #e6ebf1;
+}
+
+body.dark .map{
+    background:
+        linear-gradient(25deg,transparent 45%,#344154 46%,#344154 49%,transparent 50%),
+        linear-gradient(110deg,transparent 48%,#344154 49%,#344154 51%,transparent 52%),
+        #202938;
+}
+
+.map-road{
+    position:absolute;
+    background:#fff;
+    opacity:.75;
+}
+
+.road1{
+    width:120%;
+    height:9px;
+    top:48%;
+    left:-10%;
+    transform:rotate(-12deg);
+}
+
+.road2{
+    height:120%;
+    width:8px;
+    left:63%;
+    top:-10%;
+    transform:rotate(17deg);
+}
+
+.map-label{
+    position:absolute;
+    background:rgba(255,255,255,.9);
+    padding:5px 8px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.driver-marker,
+.pickup-marker,
+.dest-marker{
+    position:absolute;
+    z-index:5;
+    font-size:28px;
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));
+}
+
+.driver-marker{
+    left:43%;
+    top:52%;
+    animation:pulse 1.5s infinite;
+}
+
+.pickup-marker{
+    left:17%;
+    top:25%;
+}
+
+.dest-marker{
+    right:15%;
+    bottom:17%;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.2)}
+}
+
+/* CAR */
+
+.vehicle{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.vehicle-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.vehicle-title{
+    font-weight:bold;
+}
+
+.vehicle-number{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.progress{
+    height:9px;
+    background:#e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:5px;
+}
+
+.progress div{
+    height:100%;
+    border-radius:10px;
+    transition:.4s;
+}
+
+.fuel-bar{
+    background:#16a34a;
+}
+
+.condition-bar{
+    background:#2563eb;
+}
+
+/* ORDER */
+
+.order{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:17px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+    margin-bottom:15px;
+}
+
+.order-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.order-head h2{
+    font-size:19px;
+}
+
+.price{
+    color:var(--green);
+    font-size:21px;
+    font-weight:800;
+}
+
+.priority{
+    background:#fff7ed;
+    color:#ea580c;
+    padding:5px 8px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+body.dark .priority{
+    background:#3b2410;
+}
+
+.passenger{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.avatar{
+    width:46px;
+    height:46px;
+    background:#e5e7eb;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:23px;
+}
+
+.passenger strong{
+    display:block;
+}
+
+.passenger small{
+    color:var(--muted);
+}
+
+.route{
+    padding-left:29px;
+    position:relative;
+}
+
+.route::before{
+    content:"";
+    position:absolute;
+    left:7px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:#9ca3af;
+}
+
+.location{
+    position:relative;
+    margin-bottom:17px;
+}
+
+.location:last-child{
+    margin-bottom:0;
+}
+
+.location::before{
+    content:"";
+    position:absolute;
+    left:-26px;
+    top:4px;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#111827;
+}
+
+.location:last-child::before{
+    background:#16a34a;
+    border-radius:3px;
+}
+
+.location span{
+    font-size:10px;
+    color:var(--muted);
+}
+
+.location p{
+    font-weight:bold;
+    margin-top:3px;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:18px;
+}
+
+.detail{
+    background:var(--bg);
+    border-radius:10px;
+    padding:10px 4px;
+    text-align:center;
+}
+
+.detail b{
+    display:block;
+    font-size:13px;
+}
+
+.detail small{
+    color:var(--muted);
+    font-size:9px;
+}
+
+/* BUTTON */
+
+button{
+    border:0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.main-btn{
+    width:100%;
+    padding:15px;
+    border-radius:13px;
+    margin-top:16px;
+    font-size:15px;
+    background:var(--green);
+    color:white;
+}
+
+.main-btn:hover{
+    filter:brightness(.93);
+}
+
+.reject{
+    width:100%;
+    padding:12px;
+    border-radius:13px;
+    margin-top:8px;
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+body.dark .reject{
+    background:#3b1717;
+}
+
+/* STATUS */
+
+.status-box{
+    text-align:center;
+    padding:14px;
+    border-radius:13px;
+    background:#ecfdf5;
+    color:#15803d;
+    margin-bottom:12px;
+    font-weight:bold;
+}
+
+body.dark .status-box{
+    background:#102b1d;
+}
+
+/* MISSION */
+
+.section{
+    margin-top:18px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+.section-title h3{
+    font-size:17px;
+}
+
+.section-title small{
+    color:var(--muted);
+}
+
+.mission{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:15px;
+    margin-bottom:8px;
+}
+
+.mission-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.mission-title{
+    font-weight:bold;
+}
+
+.mission-reward{
+    color:var(--green);
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.mission-progress{
+    height:7px;
+    background:#e5e7eb;
+    border-radius:10px;
+    margin-top:10px;
+    overflow:hidden;
+}
+
+.mission-progress div{
+    height:100%;
+    background:var(--green);
+    transition:.4s;
+}
+
+/* WALLET */
+
+.wallet{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+}
+
+.wallet-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+}
+
+.wallet-row:not(:last-child){
+    border-bottom:1px solid var(--border);
+}
+
+/* HISTORY */
+
+.history-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:13px;
+    margin-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.history-item small{
+    color:var(--muted);
+}
+
+.history-price{
+    color:var(--green);
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.empty{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:25px;
+    text-align:center;
+    color:var(--muted);
+    border-radius:13px;
+}
+
+/* PROFILE */
+
+.profile{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+}
+
+.profile-head{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.profile-avatar{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#dbeafe;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:29px;
+}
+
+.profile-info b{
+    display:block;
+    font-size:17px;
+}
+
+.profile-info small{
+    color:var(--muted);
+}
+
+.profile-row{
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.profile-row:last-child{
+    border:0;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    z-index:99;
+    top:15px;
+    left:50%;
+    width:min(400px,90%);
+    transform:translate(-50%,-130px);
+    background:#111827;
+    color:white;
+    padding:15px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    transition:.4s;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+}
+
+.toast b{
+    display:block;
+    margin-bottom:4px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:90;
+}
+
+.modal-content{
+    width:min(400px,100%);
+    background:var(--card);
+    border-radius:20px;
+    padding:20px;
+}
+
+.modal-content h2{
+    margin-bottom:15px;
+}
+
+.modal-content p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.modal-btn{
+    width:100%;
+    padding:13px;
+    margin-top:15px;
+    border-radius:12px;
+    background:var(--dark);
+    color:white;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* OFFLINE */
+
+.offline-screen{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    z-index:80;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.offline-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    max-width:350px;
+}
+
+.offline-card h2{
+    margin-bottom:10px;
+}
+
+.offline-card p{
+    color:var(--muted);
+    line-height:1.5;
+}
+
+@media(max-width:450px){
+    .app{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <b id="toastTitle">🔔 Order Baru</b>
+    <span id="toastText">Ada penumpang baru.</span>
+</div>
+
+<!-- APP -->
+<div class="app">
+
+<header>
+
+    <div class="header-top">
+
+        <div class="logo">🚗 DriverGo</div>
+
+        <div class="header-buttons">
+            <button class="icon-btn" onclick="toggleDark()">🌙</button>
+
+            <button class="icon-btn" onclick="toggleOnline()" id="onlineBtn">
+                🟢
+            </button>
+        </div>
+
+    </div>
+
+    <div style="margin-top:10px;">
+        <span class="status-online" id="onlineStatus">
+            ● ONLINE
+        </span>
+    </div>
+
+    <div class="balance-box">
+        <small>Pendapatan hari ini</small>
+        <div class="balance" id="balance">
+            Rp 0
+        </div>
+    </div>
+
+</header>
+
+<div class="content">
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <b id="totalOrders">0</b>
+            <small>ORDER</small>
+        </div>
+
+        <div class="stat">
+            <b id="rating">5.0 ⭐</b>
+            <small>RATING</small>
+        </div>
+
+        <div class="stat">
+            <b id="totalDistance">0 km</b>
+            <small>JARAK</small>
+        </div>
+
+    </div>
+
+    <!-- MAP -->
+
+    <div class="map">
+
+        <div class="road1 map-road"></div>
+        <div class="road2 map-road"></div>
+
+        <div class="map-label" style="left:8%;top:10%;">
+            Area Driver
+        </div>
+
+        <div class="map-label" style="right:5%;top:45%;">
+            Kota
+        </div>
+
+        <div class="driver-marker" id="driverMarker">
+            🚗
+        </div>
+
+        <div class="pickup-marker" id="pickupMarker">
+            📍
+        </div>
+
+        <div class="dest-marker" id="destMarker">
+            🏁
+        </div>
+
+    </div>
+
+    <!-- VEHICLE -->
+
+    <div class="vehicle">
+
+        <div class="vehicle-head">
+
+            <div>
+                <div class="vehicle-title">
+                    🚗 Toyota Avanza
+                </div>
+
+                <div class="vehicle-number">
+                    BE 1234 GO
+                </div>
+            </div>
+
+            <b id="conditionText">
+                100%
+            </b>
+
+        </div>
+
+        <div>
+            <small>⛽ Bensin</small>
+
+            <div class="progress">
+                <div class="fuel-bar" id="fuelBar" style="width:100%;"></div>
+            </div>
+        </div>
+
+        <div style="margin-top:10px;">
+
+            <small>🔧 Kondisi kendaraan</small>
+
+            <div class="progress">
+                <div class="condition-bar"
+                     id="conditionBar"
+                     style="width:100%;">
+                </div>
+            </div>
+
+        </div>
+
+        <button
+            class="main-btn"
+            style="background:#2563eb;"
+            onclick="serviceCar()">
+
+            🔧 Servis Kendaraan
+
+        </button>
+
+    </div>
+
+    <!-- ORDER AREA -->
+
+    <div id="orderArea">
+
+        <div class="order">
+
+            <div class="order-head">
+
+                <div>
+                    <h2>🔔 Menunggu Order</h2>
+                    <small style="color:var(--muted);">
+                        Order akan muncul otomatis
+                    </small>
+                </div>
+
+            </div>
+
+            <button
+                class="main-btn"
+                onclick="generateOrder()">
+
+                📲 CARI ORDER
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- STATUS AREA -->
+
+    <div id="statusArea" class="hidden"></div>
+
+    <!-- MISSION -->
+
+    <div class="section">
+
+        <div class="section-title">
+
+            <h3>🏆 Misi Hari Ini</h3>
+
+            <small id="missionCount">
+                0/5
+            </small>
+
+        </div>
+
+        <div class="mission">
+
+            <div class="mission-top">
+
+                <div class="mission-title">
+                    🚗 Selesaikan 5 perjalanan
+                </div>
+
+                <div class="mission-reward">
+                    +Rp 25.000
+                </div>
+
+            </div>
+
+            <div class="mission-progress">
+                <div id="missionProgress" style="width:0%;"></div>
+            </div>
+
+        </div>
+
+        <div class="mission">
+
+            <div class="mission-top">
+
+                <div class="mission-title">
+                    ⭐ Pertahankan rating
+                </div>
+
+                <div class="mission-reward">
+                    +Rp 15.000
+                </div>
+
+            </div>
+
+            <small style="color:var(--muted);">
+                Rating minimal 4.7
+            </small>
+
+        </div>
+
+    </div>
+
+    <!-- WALLET -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h3>💰 Dompet</h3>
+        </div>
+
+        <div class="wallet">
+
+            <div class="wallet-row">
+                <span>Saldo utama</span>
+                <b id="wallet">
+                    Rp 0
+                </b>
+            </div>
+
+            <div class="wallet-row">
+                <span>Bonus</span>
+                <b id="bonusWallet">
+                    Rp 0
+                </b>
+            </div>
+
+            <div class="wallet-row">
+                <span>Biaya operasional</span>
+                <b id="operational">
+                    Rp 0
+                </b>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h3>👤 Profil Driver</h3>
+        </div>
+
+        <div class="profile">
+
+            <div class="profile-head">
+
+                <div class="profile-avatar">
+                    🧑
+                </div>
+
+                <div class="profile-info">
+
+                    <b>Driver Simulator</b>
+
+                    <small>
+                        DriverGo Partner
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="profile-row">
+                <span>Rating</span>
+                <b id="profileRating">5.0 ⭐</b>
+            </div>
+
+            <div class="profile-row">
+                <span>Perjalanan</span>
+                <b id="profileTrips">0</b>
+            </div>
+
+            <div class="profile-row">
+                <span>Status</span>
+                <b id="profileStatus">Online</b>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HISTORY -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h3>🧾 Riwayat Perjalanan</h3>
+
+            <button
+                onclick="clearHistory()"
+                style="
+                    background:none;
+                    color:#dc2626;
+                    font-size:12px;
+                ">
+
+                Hapus
+
+            </button>
+
+        </div>
+
+        <div id="history">
+
+            <div class="empty">
+                Belum ada perjalanan.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+   DATA GAME
+========================= */
+
+let balance = 0;
+let bonus = 0;
+let operational = 0;
+
+let totalOrders = 0;
+let completedTrips = 0;
+let totalDistance = 0;
+
+let fuel = 100;
+let condition = 100;
+let rating = 5.0;
+
+let online = true;
+let currentOrder = null;
+let history = [];
+
+let missionBonusGiven = false;
+
+
+/* =========================
+   DATA RANDOM
+========================= */
+
+const names = [
+    "Andi",
+    "Budi",
+    "Citra",
+    "Dimas",
+    "Fajar",
+    "Rina",
+    "Salsa",
+    "Rizky",
+    "Nadia",
+    "Bayu",
+    "Dewi",
+    "Agus"
+];
+
+const places = [
+
+    ["Mall Sukarame","Terminal Rajabasa"],
+
+    ["Pasar Bandar Lampung","Stasiun Tanjung Karang"],
+
+    ["Universitas Lampung","Mall Boemi Kedaton"],
+
+    ["Hotel Grand","Pusat Kota"],
+
+    ["Jl. Ahmad Yani","Jl. Diponegoro"],
+
+    ["Rumah Sakit","Mall Lampung"],
+
+    ["Perumahan Sukarame","Terminal Rajabasa"],
+
+    ["SPBU Sukarame","Stasiun Tanjung Karang"],
+
+    ["Bandar Lampung","Kedaton"],
+
+    ["Rajabasa","Sukarame"]
+
+];
+
+
+/* =========================
+   HELPER
+========================= */
+
+function random(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function rupiah(num){
+    return "Rp " + Math.round(num).toLocaleString("id-ID");
+}
+
+function randomRating(){
+    return (4.7 + Math.random() * .3).toFixed(1);
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+function toast(title,text){
+
+    document.getElementById("toastTitle").textContent = title;
+    document.getElementById("toastText").textContent = text;
+
+    document.getElementById("toast").classList.add("show");
+
+    setTimeout(()=>{
+        document.getElementById("toast").classList.remove("show");
+    },3000);
+}
+
+
+/* =========================
+   GENERATE ORDER
+========================= */
+
+function generateOrder(){
+
+    if(!online){
+
+        toast(
+            "🔴 Driver Offline",
+            "Aktifkan status online terlebih dahulu."
+        );
+
+        return;
+    }
+
+    if(currentOrder){
+
+        toast(
+            "⚠️ Masih ada order",
+            "Selesaikan order sekarang terlebih dahulu."
+        );
+
+        return;
+    }
+
+    if(fuel < 10){
+
+        toast(
+            "⛽ Bensin hampir habis",
+            "Isi bensin sebelum mengambil order."
+        );
+
+        return;
+    }
+
+    if(condition < 20){
+
+        toast(
+            "🔧 Kendaraan bermasalah",
+            "Servis kendaraan terlebih dahulu."
+        );
+
+        return;
+    }
+
+    const route = random(places);
+
+    const distance =
+        Math.floor(Math.random()*18)+2;
+
+    const duration =
+        Math.floor(distance*3 + Math.random()*10);
+
+    let price =
+        7000 +
+        distance*2500 +
+        Math.floor(Math.random()*7000);
+
+    const priority =
+        Math.random() < .25;
+
+    if(priority){
+        price += 10000;
+    }
+
+    currentOrder = {
+
+        passenger:random(names),
+
+        pickup:route[0],
+
+        destination:route[1],
+
+        distance:distance,
+
+        duration:duration,
+
+        price:price,
+
+        payment:Math.random() > .5
+            ? "Tunai"
+            : "QRIS",
+
+        priority:priority,
+
+        passengerRating:randomRating()
+
+    };
+
+    showOrder();
+
+    toast(
+        priority ? "🔥 ORDER PRIORITAS!" : "🔔 ORDER BARU!",
+        `${currentOrder.passenger} membutuhkan driver.`
+    );
+}
+
+
+/* =========================
+   SHOW ORDER
+========================= */
+
+function showOrder(){
+
+    const o = currentOrder;
+
+    document.getElementById("orderArea").innerHTML = `
+
+        <div class="order">
+
+            <div class="order-head">
+
+                <div>
+
+                    <h2>
+                        ${o.priority ? "🔥 Order Prioritas" : "🔔 Order Masuk"}
+                    </h2>
+
+                    ${
+                        o.priority
+                        ? `<span class="priority">
+                            TARIF TINGGI
+                           </span>`
+                        : ""
+                    }
+
+                </div>
+
+                <div class="price">
+                    ${rupiah(o.price)}
+                </div>
+
+            </div>
+
+            <div class="passenger">
+
+                <div class="avatar">
+                    👤
+                </div>
+
+                <div>
+
+                    <strong>
+                        ${o.passenger}
+                    </strong>
+
+                    <small>
+                        ⭐ ${o.passengerRating}
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="route">
+
+                <div class="location">
+
+                    <span>
+                        JEMPUT
+                    </span>
+
+                    <p>
+                        ${o.pickup}
+                    </p>
+
+                </div>
+
+                <div class="location">
+
+                    <span>
+                        TUJUAN
+                    </span>
+
+                    <p>
+                        ${o.destination}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="details">
+
+                <div class="detail">
+
+                    <b>
+                        ${o.distance} km
+                    </b>
+
+                    <small>
+                        JARAK
+                    </small>
+
+                </div>
+
+                <div class="detail">
+
+                    <b>
+                        ${o.duration} mnt
+                    </b>
+
+                    <small>
+                        ESTIMASI
+                    </small>
+
+                </div>
+
+                <div class="detail">
+
+                    <b>
+                        ${o.payment}
+                    </b>
+
+                    <small>
+                        BAYAR
+                    </small>
+
+                </div>
+
+            </div>
+
+            <button
+                class="main-btn"
+                onclick="acceptOrder()">
+
+                ✅ TERIMA ORDER
+
+            </button>
+
+            <button
+                class="reject"
+                onclick="rejectOrder()">
+
+                ❌ TOLAK
+
+            </button>
+
+        </div>
+    `;
+
+    document.getElementById("pickupMarker").style.display="block";
+    document.getElementById("destMarker").style.display="block";
+}
+
+
+/* =========================
+   ACCEPT
+========================= */
+
+function acceptOrder(){
+
+    if(!currentOrder) return;
+
+    totalOrders++;
+
+    document.getElementById("orderArea")
+        .classList.add("hidden");
+
+    document.getElementById("statusArea")
+        .classList.remove("hidden");
+
+    renderStatus("pickup");
+
+    toast(
+        "🚗 Order diterima",
+        "Menuju lokasi penjemputan."
+    );
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+function renderStatus(stage){
+
+    const o = currentOrder;
+
+    if(stage === "pickup"){
+
+        document.getElementById("statusArea").innerHTML = `
+
+            <div class="status-box">
+                🚗 Menuju lokasi penjemputan...
+            </div>
+
+            <div class="order">
+
+                <div class="order-head">
+
+                    <h2>
+                        🚗 Menuju Penumpang
+                    </h2>
+
+                    <div class="price">
+                        ${rupiah(o.price)}
+                    </div>
+
+                </div>
+
+                <div class="route">
+
+                    <div class="location">
+
+                        <span>
+                            JEMPUT
+                        </span>
+
+                        <p>
+                            ${o.pickup}
+                        </p>
+
+                    </div>
+
+                    <div class="location">
+
+                        <span>
+                            TUJUAN
+                        </span>
+
+                        <p>
+                            ${o.destination}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="main-btn"
+                    onclick="pickupPassenger()">
+
+                    📍 SUDAH SAMPAI
+
+                </button>
+
+            </div>
+        `;
+
+    }
+
+    if(stage === "ride"){
+
+        document.getElementById("statusArea").innerHTML = `
+
+            <div class="status-box">
+                👤 Penumpang sudah dijemput
+            </div>
+
+            <div class="order">
+
+                <div class="order-head">
+
+                    <h2>
+                        🚕 Perjalanan
+                    </h2>
+
+                    <div class="price">
+                        ${rupiah(o.price)}
+                    </div>
+
+                </div>
+
+                <div class="route">
+
+                    <div class="location">
+
+                        <span>
+                            DARI
+                        </span>
+
+                        <p>
+                            ${o.pickup}
+                        </p>
+
+                    </div>
+
+                    <div class="location">
+
+                        <span>
+                            MENUJU
+                        </span>
+
+                        <p>
+                            ${o.destination}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="status-box">
+                    🛣️ Sedang menuju tujuan...
+                </div>
+
+                <button
+                    class="main-btn"
+                    onclick="finishTrip()">
+
+                    🏁 SELESAIKAN PERJALANAN
+
+                </button>
+
+            </div>
+        `;
+    }
+}
+
+
+/* =========================
+   PICKUP
+========================= */
+
+function pickupPassenger(){
+
+    renderStatus("ride");
+
+    toast(
+        "👤 Penumpang dijemput",
+        "Silakan antar ke tujuan."
+    );
+
+    animateDriver();
+}
+
+
+/* =========================
+   FINISH
+========================= */
+
+function finishTrip(){
+
+    if(!currentOrder) return;
+
+    const o = currentOrder;
+
+    const fuelUsed =
+        Math.max(2,Math.ceil(o.distance/2));
+
+    const conditionUsed =
+        Math.max(1,Math.ceil(o.distance/5));
+
+    fuel -= fuelUsed;
+    condition -= conditionUsed;
+
+    if(fuel < 0) fuel=0;
+    if(condition < 0) condition=0;
+
+    const fuelCost =
+        fuelUsed * 500;
+
+    operational += fuelCost;
+
+    balance += o.price;
+
+    completedTrips++;
+
+    totalDistance += o.distance;
+
+    const tripRating =
+        parseFloat(o.passengerRating);
+
+    rating =
+        ((rating*(completedTrips-1))+tripRating)
+        /completedTrips;
+
+    rating =
+        Math.min(5,Math.max(1,rating));
+
+    history.unshift({
+
+        passenger:o.passenger,
+
+        route:o.pickup+" → "+o.destination,
+
+        price:o.price,
+
+        rating:tripRating,
+
+        distance:o.distance
+
+    });
+
+    if(completedTrips >= 5 && !missionBonusGiven){
+
+        bonus += 25000;
+
+        balance += 25000;
+
+        missionBonusGiven=true;
+
+        toast(
+            "🏆 Misi selesai!",
+            "Bonus Rp 25.000 masuk."
+        );
+    }
+
+    currentOrder=null;
+
+    document.getElementById("statusArea")
+        .classList.add("hidden");
+
+    document.getElementById("orderArea")
+        .classList.remove("hidden");
+
+    renderEmptyOrder();
+
+    updateUI();
+
+    renderHistory();
+
+    toast(
+        "🏁 Perjalanan selesai",
+        `Pendapatan ${rupiah(o.price)}`
+    );
+
+}
+
+
+/* =========================
+   EMPTY ORDER
+========================= */
+
+function renderEmptyOrder(){
+
+    document.getElementById("orderArea").innerHTML=`
+
+        <div class="order">
+
+            <div class="order-head">
+
+                <div>
+
+                    <h2>
+                        🔔 Menunggu Order
+                    </h2>
+
+                    <small style="color:var(--muted);">
+                        Siap menerima penumpang
+                    </small>
+
+                </div>
+
+            </div>
+
+            <button
+                class="main-btn"
+                onclick="generateOrder()">
+
+                📲 CARI ORDER
+
+            </button>
+
+        </div>
+
+    `;
+}
+
+
+/* =========================
+   REJECT
+========================= */
+
+function rejectOrder(){
+
+    if(!currentOrder) return;
+
+    toast(
+        "❌ Order ditolak",
+        "Mencari order berikutnya..."
+    );
+
+    currentOrder=null;
+
+    renderEmptyOrder();
+
+    setTimeout(()=>{
+
+        if(online){
+            generateOrder();
+        }
+
+    },1500);
+}
+
+
+/* =========================
+   UPDATE UI
+========================= */
+
+function updateUI(){
+
+    document.getElementById("balance")
+        .textContent=rupiah(balance);
+
+    document.getElementById("wallet")
+        .textContent=rupiah(balance);
+
+    document.getElementById("bonusWallet")
+        .textContent=rupiah(bonus);
+
+    document.getElementById("operational")
+        .textContent=rupiah(operational);
+
+    document.getElementById("totalOrders")
+        .textContent=totalOrders;
+
+    document.getElementById("totalDistance")
+        .textContent=totalDistance+" km";
+
+    document.getElementById("rating")
+        .textContent=rating.toFixed(1)+" ⭐";
+
+    document.getElementById("profileRating")
+        .textContent=rating.toFixed(1)+" ⭐";
+
+    document.getElementById("profileTrips")
+        .textContent=completedTrips;
+
+    document.getElementById("fuelBar")
+        .style.width=fuel+"%";
+
+    document.getElementById("conditionBar")
+        .style.width=condition+"%";
+
+    document.getElementById("conditionText")
+        .textContent=Math.round(condition)+"%";
+
+    const progress =
+        Math.min(100,(completedTrips/5)*100);
+
+    document.getElementById("missionProgress")
+        .style.width=progress+"%";
+
+    document.getElementById("missionCount")
+        .textContent=Math.min(completedTrips,5)+"/5";
+
+    if(fuel < 25){
+        document.getElementById("fuelBar").style.background="#dc2626";
+    }else if(fuel < 50){
+        document.getElementById("fuelBar").style.background="#f59e0b";
+    }else{
+        document.getElementById("fuelBar").style.background="#16a34a";
+    }
+
+    if(condition < 25){
+        document.getElementById("conditionBar").style.background="#dc2626";
+    }else if(condition < 50){
+        document.getElementById("conditionBar").style.background="#f59e0b";
+    }else{
+        document.getElementById("conditionBar").style.background="#2563eb";
+    }
+}
+
+
+/* =========================
+   SERVICE
+========================= */
+
+function serviceCar(){
+
+    if(condition >= 100){
+
+        toast(
+            "🔧 Kendaraan masih sehat",
+            "Belum membutuhkan servis."
+        );
+
+        return;
+    }
+
+    const cost=15000;
+
+    if(balance < cost){
+
+        toast(
+            "💸 Saldo tidak cukup",
+            "Biaya servis Rp 15.000."
+        );
+
+        return;
+    }
+
+    balance-=cost;
+
+    operational+=cost;
+
+    condition=100;
+
+    updateUI();
+
+    toast(
+        "🔧 Servis selesai",
+        "Kondisi kendaraan kembali 100%."
+    );
+}
+
+
+/* =========================
+   ONLINE OFFLINE
+========================= */
+
+function toggleOnline(){
+
+    online=!online;
+
+    const status=
+        document.getElementById("onlineStatus");
+
+    const profileStatus=
+        document.getElementById("profileStatus");
+
+    if(online){
+
+        status.textContent="● ONLINE";
+
+        status.classList.remove("status-offline");
+
+        profileStatus.textContent="Online";
+
+        toast(
+            "🟢 Driver Online",
+            "Siap menerima order."
+        );
+
+    }else{
+
+        status.textContent="● OFFLINE";
+
+        status.classList.add("status-offline");
+
+        profileStatus.textContent="Offline";
+
+        toast(
+            "🔴 Driver Offline",
+            "Order baru tidak akan masuk."
+        );
+    }
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+}
+
+
+/* =========================
+   HISTORY
+========================= */
+
+function renderHistory(){
+
+    const container=
+        document.getElementById("history");
+
+    if(history.length===0){
+
+        container.innerHTML=`
+
+            <div class="empty">
+                Belum ada perjalanan.
+            </div>
+
+        `;
+
+        return;
+    }
+
+    container.innerHTML=
+        history.map((item,index)=>`
+
+            <div class="history-item">
+
+                <div>
+
+                    <b>
+                        ${item.passenger}
+                    </b>
+
+                    <br>
+
+                    <small>
+                        ${item.route}
+                    </small>
+
+                    <br>
+
+                    <small>
+                        ${item.distance} km ·
+                        ⭐ ${item.rating}
+                    </small>
+
+                </div>
+
+                <div class="history-price">
+                    +${rupiah(item.price)}
+                </div>
+
+            </div>
+
+        `).join("");
+}
+
+
+/* =========================
+   CLEAR HISTORY
+========================= */
+
+function clearHistory(){
+
+    if(history.length===0) return;
+
+    if(!confirm("Hapus semua riwayat perjalanan?")){
+        return;
+    }
+
+    history=[];
+
+    renderHistory();
+}
+
+
+/* =========================
+   DRIVER ANIMATION
+========================= */
+
+function animateDriver(){
+
+    const marker=
+        document.getElementById("driverMarker");
+
+    marker.animate(
+
+        [
+            {
+                left:"43%",
+                top:"52%"
+            },
+
+            {
+                left:"28%",
+                top:"37%"
+            },
+
+            {
+                left:"17%",
+                top:"25%"
+            }
+
+        ],
+
+        {
+            duration:2500,
+            fill:"forwards"
+        }
+
+    );
+}
+
+
+/* =========================
+   RANDOM ORDER AUTO
+========================= */
+
+let autoOrderTimer=null;
+
+function startAutoOrder(){
+
+    clearInterval(autoOrderTimer);
+
+    autoOrderTimer=setInterval(()=>{
+
+        if(
+            online &&
+            !currentOrder &&
+            Math.random() < .65
+        ){
+
+            generateOrder();
+
+        }
+
+    },12000);
+}
+
+
+/* =========================
+   INIT
+========================= */
+
+updateUI();
+
+renderHistory();
+
+startAutoOrder();
+
+
+/* =========================
+   SAVE LOCAL STORAGE
+========================= */
+
+function saveGame(){
+
+    localStorage.setItem(
+        "drivergoSave",
+        JSON.stringify({
+
+            balance,
+            bonus,
+            operational,
+            totalOrders,
+            completedTrips,
+            totalDistance,
+            fuel,
+            condition,
+            rating,
+            history,
+            missionBonusGiven
+
+        })
+    );
+}
+
+
+function loadGame(){
+
+    const data=
+        localStorage.getItem("drivergoSave");
+
+    if(!data) return;
+
+    try{
+
+        const d=JSON.parse(data);
+
+        balance=d.balance||0;
+        bonus=d.bonus||0;
+        operational=d.operational||0;
+
+        totalOrders=d.totalOrders||0;
+        completedTrips=d.completedTrips||0;
+        totalDistance=d.totalDistance||0;
+
+        fuel=d.fuel ?? 100;
+        condition=d.condition ?? 100;
+
+        rating=d.rating||5;
+
+        history=d.history||[];
+
+        missionBonusGiven=
+            d.missionBonusGiven||false;
+
+    }catch(e){
+
+        console.log("Save rusak");
+
+    }
+
+    updateUI();
+    renderHistory();
+}
+
+setInterval(saveGame,3000);
+
+loadGame();
+
+
+/* =========================
+   WELCOME
+========================= */
+
+setTimeout(()=>{
+
+    toast(
+        "👋 Selamat datang!",
+        "DriverGo Simulator siap dimainkan."
+    );
+
+},800);
+
+</script>
+
+</body>
+</html>
