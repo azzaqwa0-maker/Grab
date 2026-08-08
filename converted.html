@@ -1,0 +1,4665 @@
+<p>
+    &lt;!DOCTYPE html&gt;
+</p>
+<p>
+    &lt;html lang="id"&gt;
+</p>
+<p>
+    &lt;head&gt;
+</p>
+<p>
+    &lt;meta charset="UTF-8"&gt;
+</p>
+<p>
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+</p>
+<p>
+    &lt;title&gt;DriverGo Simulator v2&lt;/title&gt;
+</p>
+<p>
+    &lt;style&gt;
+</p>
+<p>
+    *{
+</p>
+<p>
+        box-sizing:border-box;
+</p>
+<p>
+        margin:0;
+</p>
+<p>
+        padding:0;
+</p>
+<p>
+        font-family:Arial,Helvetica,sans-serif;
+</p>
+<p>
+    }
+</p>
+<p>
+    :root{
+</p>
+<p>
+        --bg:#eef2f7;
+</p>
+<p>
+        --card:#fff;
+</p>
+<p>
+        --text:#17202a;
+</p>
+<p>
+        --muted:#6b7280;
+</p>
+<p>
+        --border:#e5e7eb;
+</p>
+<p>
+        --green:#16a34a;
+</p>
+<p>
+        --green2:#22c55e;
+</p>
+<p>
+        --red:#dc2626;
+</p>
+<p>
+        --orange:#f59e0b;
+</p>
+<p>
+        --blue:#2563eb;
+</p>
+<p>
+        --dark:#111827;
+</p>
+<p>
+    }
+</p>
+<p>
+    body{
+</p>
+<p>
+        background:var(--bg);
+</p>
+<p>
+        color:var(--text);
+</p>
+<p>
+        transition:.3s;
+</p>
+<p>
+    }
+</p>
+<p>
+    body.dark{
+</p>
+<p>
+        --bg:#0b1120;
+</p>
+<p>
+        --card:#111827;
+</p>
+<p>
+        --text:#f3f4f6;
+</p>
+<p>
+        --muted:#9ca3af;
+</p>
+<p>
+        --border:#263244;
+</p>
+<p>
+    }
+</p>
+<p>
+    .app{
+</p>
+<p>
+        max-width:440px;
+</p>
+<p>
+        min-height:100vh;
+</p>
+<p>
+        margin:auto;
+</p>
+<p>
+        background:var(--bg);
+</p>
+<p>
+        overflow:hidden;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* HEADER */
+</p>
+<p>
+    header{
+</p>
+<p>
+        background:var(--dark);
+</p>
+<p>
+        color:white;
+</p>
+<p>
+        padding:18px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .header-top{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+    }
+</p>
+<p>
+    .logo{
+</p>
+<p>
+        font-size:22px;
+</p>
+<p>
+        font-weight:800;
+</p>
+<p>
+    }
+</p>
+<p>
+    .header-buttons{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        gap:7px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .icon-btn{
+</p>
+<p>
+        width:38px;
+</p>
+<p>
+        height:38px;
+</p>
+<p>
+        border-radius:50%;
+</p>
+<p>
+        border:0;
+</p>
+<p>
+        background:#273142;
+</p>
+<p>
+        color:white;
+</p>
+<p>
+        cursor:pointer;
+</p>
+<p>
+        font-size:17px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .status-online{
+</p>
+<p>
+        background:#16a34a;
+</p>
+<p>
+        padding:7px 11px;
+</p>
+<p>
+        border-radius:20px;
+</p>
+<p>
+        font-size:11px;
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    .status-offline{
+</p>
+<p>
+        background:#dc2626;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* BALANCE */
+</p>
+<p>
+    .balance-box{
+</p>
+<p>
+        margin-top:20px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .balance-box small{
+</p>
+<p>
+        color:#aeb6c4;
+</p>
+<p>
+    }
+</p>
+<p>
+    .balance{
+</p>
+<p>
+        font-size:30px;
+</p>
+<p>
+        font-weight:800;
+</p>
+<p>
+        margin-top:4px;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* CONTENT */
+</p>
+<p>
+    .content{
+</p>
+<p>
+        padding:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* STATS */
+</p>
+<p>
+    .stats{
+</p>
+<p>
+        display:grid;
+</p>
+<p>
+        grid-template-columns:repeat(3,1fr);
+</p>
+<p>
+        gap:8px;
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .stat{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        border-radius:14px;
+</p>
+<p>
+        padding:12px 7px;
+</p>
+<p>
+        text-align:center;
+</p>
+<p>
+    }
+</p>
+<p>
+    .stat b{
+</p>
+<p>
+        display:block;
+</p>
+<p>
+        font-size:16px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .stat small{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+        font-size:10px;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* MAP */
+</p>
+<p>
+    .map{
+</p>
+<p>
+        height:205px;
+</p>
+<p>
+        border-radius:18px;
+</p>
+<p>
+        overflow:hidden;
+</p>
+<p>
+        position:relative;
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+        background:
+</p>
+<p>
+            linear-gradient(25deg,transparent 45%,#d1d5db 46%,#d1d5db 49%,transparent 50%),
+</p>
+<p>
+            linear-gradient(110deg,transparent 48%,#cbd5e1 49%,#cbd5e1 51%,transparent 52%),
+</p>
+<p>
+            linear-gradient(75deg,transparent 40%,#d8dee7 41%,#d8dee7 43%,transparent 44%),
+</p>
+<p>
+            #e6ebf1;
+</p>
+<p>
+    }
+</p>
+<p>
+    body.dark .map{
+</p>
+<p>
+        background:
+</p>
+<p>
+            linear-gradient(25deg,transparent 45%,#344154 46%,#344154 49%,transparent 50%),
+</p>
+<p>
+            linear-gradient(110deg,transparent 48%,#344154 49%,#344154 51%,transparent 52%),
+</p>
+<p>
+            #202938;
+</p>
+<p>
+    }
+</p>
+<p>
+    .map-road{
+</p>
+<p>
+        position:absolute;
+</p>
+<p>
+        background:#fff;
+</p>
+<p>
+        opacity:.75;
+</p>
+<p>
+    }
+</p>
+<p>
+    .road1{
+</p>
+<p>
+        width:120%;
+</p>
+<p>
+        height:9px;
+</p>
+<p>
+        top:48%;
+</p>
+<p>
+        left:-10%;
+</p>
+<p>
+        transform:rotate(-12deg);
+</p>
+<p>
+    }
+</p>
+<p>
+    .road2{
+</p>
+<p>
+        height:120%;
+</p>
+<p>
+        width:8px;
+</p>
+<p>
+        left:63%;
+</p>
+<p>
+        top:-10%;
+</p>
+<p>
+        transform:rotate(17deg);
+</p>
+<p>
+    }
+</p>
+<p>
+    .map-label{
+</p>
+<p>
+        position:absolute;
+</p>
+<p>
+        background:rgba(255,255,255,.9);
+</p>
+<p>
+        padding:5px 8px;
+</p>
+<p>
+        border-radius:7px;
+</p>
+<p>
+        font-size:10px;
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    .driver-marker,
+</p>
+<p>
+    .pickup-marker,
+</p>
+<p>
+    .dest-marker{
+</p>
+<p>
+        position:absolute;
+</p>
+<p>
+        z-index:5;
+</p>
+<p>
+        font-size:28px;
+</p>
+<p>
+        filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));
+</p>
+<p>
+    }
+</p>
+<p>
+    .driver-marker{
+</p>
+<p>
+        left:43%;
+</p>
+<p>
+        top:52%;
+</p>
+<p>
+        animation:pulse 1.5s infinite;
+</p>
+<p>
+    }
+</p>
+<p>
+    .pickup-marker{
+</p>
+<p>
+        left:17%;
+</p>
+<p>
+        top:25%;
+</p>
+<p>
+    }
+</p>
+<p>
+    .dest-marker{
+</p>
+<p>
+        right:15%;
+</p>
+<p>
+        bottom:17%;
+</p>
+<p>
+    }
+</p>
+<p>
+    @keyframes pulse{
+</p>
+<p>
+        50%{transform:scale(1.2)}
+</p>
+<p>
+    }
+</p>
+<p>
+    /* CAR */
+</p>
+<p>
+    .vehicle{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        border-radius:16px;
+</p>
+<p>
+        padding:15px;
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .vehicle-head{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        margin-bottom:12px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .vehicle-title{
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    .vehicle-number{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+        font-size:12px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .progress{
+</p>
+<p>
+        height:9px;
+</p>
+<p>
+        background:#e5e7eb;
+</p>
+<p>
+        border-radius:10px;
+</p>
+<p>
+        overflow:hidden;
+</p>
+<p>
+        margin-top:5px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .progress div{
+</p>
+<p>
+        height:100%;
+</p>
+<p>
+        border-radius:10px;
+</p>
+<p>
+        transition:.4s;
+</p>
+<p>
+    }
+</p>
+<p>
+    .fuel-bar{
+</p>
+<p>
+        background:#16a34a;
+</p>
+<p>
+    }
+</p>
+<p>
+    .condition-bar{
+</p>
+<p>
+        background:#2563eb;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* ORDER */
+</p>
+<p>
+    .order{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        border-radius:18px;
+</p>
+<p>
+        padding:17px;
+</p>
+<p>
+        box-shadow:0 5px 20px rgba(0,0,0,.06);
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .order-head{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .order-head h2{
+</p>
+<p>
+        font-size:19px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .price{
+</p>
+<p>
+        color:var(--green);
+</p>
+<p>
+        font-size:21px;
+</p>
+<p>
+        font-weight:800;
+</p>
+<p>
+    }
+</p>
+<p>
+    .priority{
+</p>
+<p>
+        background:#fff7ed;
+</p>
+<p>
+        color:#ea580c;
+</p>
+<p>
+        padding:5px 8px;
+</p>
+<p>
+        border-radius:7px;
+</p>
+<p>
+        font-size:10px;
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    body.dark .priority{
+</p>
+<p>
+        background:#3b2410;
+</p>
+<p>
+    }
+</p>
+<p>
+    .passenger{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        gap:12px;
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .avatar{
+</p>
+<p>
+        width:46px;
+</p>
+<p>
+        height:46px;
+</p>
+<p>
+        background:#e5e7eb;
+</p>
+<p>
+        border-radius:50%;
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:center;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        font-size:23px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .passenger strong{
+</p>
+<p>
+        display:block;
+</p>
+<p>
+    }
+</p>
+<p>
+    .passenger small{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+    }
+</p>
+<p>
+    .route{
+</p>
+<p>
+        padding-left:29px;
+</p>
+<p>
+        position:relative;
+</p>
+<p>
+    }
+</p>
+<p>
+    .route::before{
+</p>
+<p>
+        content:"";
+</p>
+<p>
+        position:absolute;
+</p>
+<p>
+        left:7px;
+</p>
+<p>
+        top:8px;
+</p>
+<p>
+        bottom:8px;
+</p>
+<p>
+        width:2px;
+</p>
+<p>
+        background:#9ca3af;
+</p>
+<p>
+    }
+</p>
+<p>
+    .location{
+</p>
+<p>
+        position:relative;
+</p>
+<p>
+        margin-bottom:17px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .location:last-child{
+</p>
+<p>
+        margin-bottom:0;
+</p>
+<p>
+    }
+</p>
+<p>
+    .location::before{
+</p>
+<p>
+        content:"";
+</p>
+<p>
+        position:absolute;
+</p>
+<p>
+        left:-26px;
+</p>
+<p>
+        top:4px;
+</p>
+<p>
+        width:11px;
+</p>
+<p>
+        height:11px;
+</p>
+<p>
+        border-radius:50%;
+</p>
+<p>
+        background:#111827;
+</p>
+<p>
+    }
+</p>
+<p>
+    .location:last-child::before{
+</p>
+<p>
+        background:#16a34a;
+</p>
+<p>
+        border-radius:3px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .location span{
+</p>
+<p>
+        font-size:10px;
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+    }
+</p>
+<p>
+    .location p{
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+        margin-top:3px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .details{
+</p>
+<p>
+        display:grid;
+</p>
+<p>
+        grid-template-columns:repeat(3,1fr);
+</p>
+<p>
+        gap:8px;
+</p>
+<p>
+        margin-top:18px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .detail{
+</p>
+<p>
+        background:var(--bg);
+</p>
+<p>
+        border-radius:10px;
+</p>
+<p>
+        padding:10px 4px;
+</p>
+<p>
+        text-align:center;
+</p>
+<p>
+    }
+</p>
+<p>
+    .detail b{
+</p>
+<p>
+        display:block;
+</p>
+<p>
+        font-size:13px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .detail small{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+        font-size:9px;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* BUTTON */
+</p>
+<p>
+    button{
+</p>
+<p>
+        border:0;
+</p>
+<p>
+        cursor:pointer;
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    .main-btn{
+</p>
+<p>
+        width:100%;
+</p>
+<p>
+        padding:15px;
+</p>
+<p>
+        border-radius:13px;
+</p>
+<p>
+        margin-top:16px;
+</p>
+<p>
+        font-size:15px;
+</p>
+<p>
+        background:var(--green);
+</p>
+<p>
+        color:white;
+</p>
+<p>
+    }
+</p>
+<p>
+    .main-btn:hover{
+</p>
+<p>
+        filter:brightness(.93);
+</p>
+<p>
+    }
+</p>
+<p>
+    .reject{
+</p>
+<p>
+        width:100%;
+</p>
+<p>
+        padding:12px;
+</p>
+<p>
+        border-radius:13px;
+</p>
+<p>
+        margin-top:8px;
+</p>
+<p>
+        background:#fee2e2;
+</p>
+<p>
+        color:#dc2626;
+</p>
+<p>
+    }
+</p>
+<p>
+    body.dark .reject{
+</p>
+<p>
+        background:#3b1717;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* STATUS */
+</p>
+<p>
+    .status-box{
+</p>
+<p>
+        text-align:center;
+</p>
+<p>
+        padding:14px;
+</p>
+<p>
+        border-radius:13px;
+</p>
+<p>
+        background:#ecfdf5;
+</p>
+<p>
+        color:#15803d;
+</p>
+<p>
+        margin-bottom:12px;
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    body.dark .status-box{
+</p>
+<p>
+        background:#102b1d;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* MISSION */
+</p>
+<p>
+    .section{
+</p>
+<p>
+        margin-top:18px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .section-title{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        margin-bottom:10px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .section-title h3{
+</p>
+<p>
+        font-size:17px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .section-title small{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+    }
+</p>
+<p>
+    .mission{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        padding:14px;
+</p>
+<p>
+        border-radius:15px;
+</p>
+<p>
+        margin-bottom:8px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .mission-top{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        gap:10px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .mission-title{
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+    }
+</p>
+<p>
+    .mission-reward{
+</p>
+<p>
+        color:var(--green);
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+        white-space:nowrap;
+</p>
+<p>
+    }
+</p>
+<p>
+    .mission-progress{
+</p>
+<p>
+        height:7px;
+</p>
+<p>
+        background:#e5e7eb;
+</p>
+<p>
+        border-radius:10px;
+</p>
+<p>
+        margin-top:10px;
+</p>
+<p>
+        overflow:hidden;
+</p>
+<p>
+    }
+</p>
+<p>
+    .mission-progress div{
+</p>
+<p>
+        height:100%;
+</p>
+<p>
+        background:var(--green);
+</p>
+<p>
+        transition:.4s;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* WALLET */
+</p>
+<p>
+    .wallet{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        border-radius:16px;
+</p>
+<p>
+        padding:16px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .wallet-row{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        padding:8px 0;
+</p>
+<p>
+    }
+</p>
+<p>
+    .wallet-row:not(:last-child){
+</p>
+<p>
+        border-bottom:1px solid var(--border);
+</p>
+<p>
+    }
+</p>
+<p>
+    /* HISTORY */
+</p>
+<p>
+    .history-item{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        border-radius:13px;
+</p>
+<p>
+        padding:13px;
+</p>
+<p>
+        margin-bottom:8px;
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        gap:10px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .history-item small{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+    }
+</p>
+<p>
+    .history-price{
+</p>
+<p>
+        color:var(--green);
+</p>
+<p>
+        font-weight:bold;
+</p>
+<p>
+        white-space:nowrap;
+</p>
+<p>
+    }
+</p>
+<p>
+    .empty{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        padding:25px;
+</p>
+<p>
+        text-align:center;
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+        border-radius:13px;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* PROFILE */
+</p>
+<p>
+    .profile{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border:1px solid var(--border);
+</p>
+<p>
+        border-radius:16px;
+</p>
+<p>
+        padding:16px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .profile-head{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        gap:12px;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .profile-avatar{
+</p>
+<p>
+        width:58px;
+</p>
+<p>
+        height:58px;
+</p>
+<p>
+        border-radius:50%;
+</p>
+<p>
+        background:#dbeafe;
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        justify-content:center;
+</p>
+<p>
+        font-size:29px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .profile-info b{
+</p>
+<p>
+        display:block;
+</p>
+<p>
+        font-size:17px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .profile-info small{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+    }
+</p>
+<p>
+    .profile-row{
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:space-between;
+</p>
+<p>
+        padding:9px 0;
+</p>
+<p>
+        border-bottom:1px solid var(--border);
+</p>
+<p>
+    }
+</p>
+<p>
+    .profile-row:last-child{
+</p>
+<p>
+        border:0;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* TOAST */
+</p>
+<p>
+    .toast{
+</p>
+<p>
+        position:fixed;
+</p>
+<p>
+        z-index:99;
+</p>
+<p>
+        top:15px;
+</p>
+<p>
+        left:50%;
+</p>
+<p>
+        width:min(400px,90%);
+</p>
+<p>
+        transform:translate(-50%,-130px);
+</p>
+<p>
+        background:#111827;
+</p>
+<p>
+        color:white;
+</p>
+<p>
+        padding:15px;
+</p>
+<p>
+        border-radius:14px;
+</p>
+<p>
+        box-shadow:0 10px 30px rgba(0,0,0,.3);
+</p>
+<p>
+        transition:.4s;
+</p>
+<p>
+    }
+</p>
+<p>
+    .toast.show{
+</p>
+<p>
+        transform:translate(-50%,0);
+</p>
+<p>
+    }
+</p>
+<p>
+    .toast b{
+</p>
+<p>
+        display:block;
+</p>
+<p>
+        margin-bottom:4px;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* MODAL */
+</p>
+<p>
+    .modal{
+</p>
+<p>
+        position:fixed;
+</p>
+<p>
+        inset:0;
+</p>
+<p>
+        background:rgba(0,0,0,.55);
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:center;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        padding:20px;
+</p>
+<p>
+        z-index:90;
+</p>
+<p>
+    }
+</p>
+<p>
+    .modal-content{
+</p>
+<p>
+        width:min(400px,100%);
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        border-radius:20px;
+</p>
+<p>
+        padding:20px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .modal-content h2{
+</p>
+<p>
+        margin-bottom:15px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .modal-content p{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+        line-height:1.6;
+</p>
+<p>
+    }
+</p>
+<p>
+    .modal-btn{
+</p>
+<p>
+        width:100%;
+</p>
+<p>
+        padding:13px;
+</p>
+<p>
+        margin-top:15px;
+</p>
+<p>
+        border-radius:12px;
+</p>
+<p>
+        background:var(--dark);
+</p>
+<p>
+        color:white;
+</p>
+<p>
+    }
+</p>
+<p>
+    .hidden{
+</p>
+<p>
+        display:none!important;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* OFFLINE */
+</p>
+<p>
+    .offline-screen{
+</p>
+<p>
+        position:fixed;
+</p>
+<p>
+        inset:0;
+</p>
+<p>
+        background:rgba(0,0,0,.65);
+</p>
+<p>
+        z-index:80;
+</p>
+<p>
+        display:flex;
+</p>
+<p>
+        justify-content:center;
+</p>
+<p>
+        align-items:center;
+</p>
+<p>
+        padding:20px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .offline-card{
+</p>
+<p>
+        background:var(--card);
+</p>
+<p>
+        padding:25px;
+</p>
+<p>
+        border-radius:20px;
+</p>
+<p>
+        text-align:center;
+</p>
+<p>
+        max-width:350px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .offline-card h2{
+</p>
+<p>
+        margin-bottom:10px;
+</p>
+<p>
+    }
+</p>
+<p>
+    .offline-card p{
+</p>
+<p>
+        color:var(--muted);
+</p>
+<p>
+        line-height:1.5;
+</p>
+<p>
+    }
+</p>
+<p>
+    @media(max-width:450px){
+</p>
+<p>
+        .app{
+</p>
+<p>
+            width:100%;
+</p>
+<p>
+        }
+</p>
+<p>
+    }
+</p>
+<p>
+    &lt;/style&gt;
+</p>
+<p>
+    &lt;/head&gt;
+</p>
+<p>
+    &lt;body&gt;
+</p>
+<p>
+    &lt;!-- TOAST --&gt;
+</p>
+<p>
+    &lt;div class="toast" id="toast"&gt;
+</p>
+<p>
+        &lt;b id="toastTitle"&gt;🔔 Order Baru&lt;/b&gt;
+</p>
+<p>
+        &lt;span id="toastText"&gt;Ada penumpang baru.&lt;/span&gt;
+</p>
+<p>
+    &lt;/div&gt;
+</p>
+<p>
+    &lt;!-- APP --&gt;
+</p>
+<p>
+    &lt;div class="app"&gt;
+</p>
+<p>
+    &lt;header&gt;
+</p>
+<p>
+        &lt;div class="header-top"&gt;
+</p>
+<p>
+            &lt;div class="logo"&gt;🚗 DriverGo&lt;/div&gt;
+</p>
+<p>
+            &lt;div class="header-buttons"&gt;
+</p>
+<p>
+                &lt;button class="icon-btn" onclick="toggleDark()"&gt;🌙&lt;/button&gt;
+</p>
+<p>
+                &lt;button class="icon-btn" onclick="toggleOnline()" id="onlineBtn"&gt;
+</p>
+<p>
+                    🟢
+</p>
+<p>
+                &lt;/button&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;div style="margin-top:10px;"&gt;
+</p>
+<p>
+            &lt;span class="status-online" id="onlineStatus"&gt;
+</p>
+<p>
+                ● ONLINE
+</p>
+<p>
+            &lt;/span&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;div class="balance-box"&gt;
+</p>
+<p>
+            &lt;small&gt;Pendapatan hari ini&lt;/small&gt;
+</p>
+<p>
+            &lt;div class="balance" id="balance"&gt;
+</p>
+<p>
+                Rp 0
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+    &lt;/header&gt;
+</p>
+<p>
+    &lt;div class="content"&gt;
+</p>
+<p>
+        &lt;!-- STATISTICS --&gt;
+</p>
+<p>
+        &lt;div class="stats"&gt;
+</p>
+<p>
+            &lt;div class="stat"&gt;
+</p>
+<p>
+                &lt;b id="totalOrders"&gt;0&lt;/b&gt;
+</p>
+<p>
+                &lt;small&gt;ORDER&lt;/small&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="stat"&gt;
+</p>
+<p>
+                &lt;b id="rating"&gt;5.0 ⭐&lt;/b&gt;
+</p>
+<p>
+                &lt;small&gt;RATING&lt;/small&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="stat"&gt;
+</p>
+<p>
+                &lt;b id="totalDistance"&gt;0 km&lt;/b&gt;
+</p>
+<p>
+                &lt;small&gt;JARAK&lt;/small&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- MAP --&gt;
+</p>
+<p>
+        &lt;div class="map"&gt;
+</p>
+<p>
+            &lt;div class="road1 map-road"&gt;&lt;/div&gt;
+</p>
+<p>
+            &lt;div class="road2 map-road"&gt;&lt;/div&gt;
+</p>
+<p>
+            &lt;div class="map-label" style="left:8%;top:10%;"&gt;
+</p>
+<p>
+                Area Driver
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="map-label" style="right:5%;top:45%;"&gt;
+</p>
+<p>
+                Kota
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="driver-marker" id="driverMarker"&gt;
+</p>
+<p>
+                🚗
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="pickup-marker" id="pickupMarker"&gt;
+</p>
+<p>
+                📍
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="dest-marker" id="destMarker"&gt;
+</p>
+<p>
+                🏁
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- VEHICLE --&gt;
+</p>
+<p>
+        &lt;div class="vehicle"&gt;
+</p>
+<p>
+            &lt;div class="vehicle-head"&gt;
+</p>
+<p>
+                &lt;div&gt;
+</p>
+<p>
+                    &lt;div class="vehicle-title"&gt;
+</p>
+<p>
+                        🚗 Toyota Avanza
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="vehicle-number"&gt;
+</p>
+<p>
+                        BE 1234 GO
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;b id="conditionText"&gt;
+</p>
+<p>
+                    100%
+</p>
+<p>
+                &lt;/b&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div&gt;
+</p>
+<p>
+                &lt;small&gt;⛽ Bensin&lt;/small&gt;
+</p>
+<p>
+                &lt;div class="progress"&gt;
+</p>
+<p>
+                    &lt;div class="fuel-bar" id="fuelBar" style="width:100%;"&gt;&lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div style="margin-top:10px;"&gt;
+</p>
+<p>
+                &lt;small&gt;🔧 Kondisi kendaraan&lt;/small&gt;
+</p>
+<p>
+                &lt;div class="progress"&gt;
+</p>
+<p>
+                    &lt;div class="condition-bar"
+</p>
+<p>
+                         id="conditionBar"
+</p>
+<p>
+                         style="width:100%;"&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;button
+</p>
+<p>
+                class="main-btn"
+</p>
+<p>
+                style="background:#2563eb;"
+</p>
+<p>
+                onclick="serviceCar()"&gt;
+</p>
+<p>
+                🔧 Servis Kendaraan
+</p>
+<p>
+            &lt;/button&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- ORDER AREA --&gt;
+</p>
+<p>
+        &lt;div id="orderArea"&gt;
+</p>
+<p>
+            &lt;div class="order"&gt;
+</p>
+<p>
+                &lt;div class="order-head"&gt;
+</p>
+<p>
+                    &lt;div&gt;
+</p>
+<p>
+                        &lt;h2&gt;🔔 Menunggu Order&lt;/h2&gt;
+</p>
+<p>
+                        &lt;small style="color:var(--muted);"&gt;
+</p>
+<p>
+                            Order akan muncul otomatis
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;button
+</p>
+<p>
+                    class="main-btn"
+</p>
+<p>
+                    onclick="generateOrder()"&gt;
+</p>
+<p>
+                    📲 CARI ORDER
+</p>
+<p>
+                &lt;/button&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- STATUS AREA --&gt;
+</p>
+<p>
+        &lt;div id="statusArea" class="hidden"&gt;&lt;/div&gt;
+</p>
+<p>
+        &lt;!-- MISSION --&gt;
+</p>
+<p>
+        &lt;div class="section"&gt;
+</p>
+<p>
+            &lt;div class="section-title"&gt;
+</p>
+<p>
+                &lt;h3&gt;🏆 Misi Hari Ini&lt;/h3&gt;
+</p>
+<p>
+                &lt;small id="missionCount"&gt;
+</p>
+<p>
+                    0/5
+</p>
+<p>
+                &lt;/small&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="mission"&gt;
+</p>
+<p>
+                &lt;div class="mission-top"&gt;
+</p>
+<p>
+                    &lt;div class="mission-title"&gt;
+</p>
+<p>
+                        🚗 Selesaikan 5 perjalanan
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="mission-reward"&gt;
+</p>
+<p>
+                        +Rp 25.000
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="mission-progress"&gt;
+</p>
+<p>
+                    &lt;div id="missionProgress" style="width:0%;"&gt;&lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="mission"&gt;
+</p>
+<p>
+                &lt;div class="mission-top"&gt;
+</p>
+<p>
+                    &lt;div class="mission-title"&gt;
+</p>
+<p>
+                        ⭐ Pertahankan rating
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="mission-reward"&gt;
+</p>
+<p>
+                        +Rp 15.000
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;small style="color:var(--muted);"&gt;
+</p>
+<p>
+                    Rating minimal 4.7
+</p>
+<p>
+                &lt;/small&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- WALLET --&gt;
+</p>
+<p>
+        &lt;div class="section"&gt;
+</p>
+<p>
+            &lt;div class="section-title"&gt;
+</p>
+<p>
+                &lt;h3&gt;💰 Dompet&lt;/h3&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="wallet"&gt;
+</p>
+<p>
+                &lt;div class="wallet-row"&gt;
+</p>
+<p>
+                    &lt;span&gt;Saldo utama&lt;/span&gt;
+</p>
+<p>
+                    &lt;b id="wallet"&gt;
+</p>
+<p>
+                        Rp 0
+</p>
+<p>
+                    &lt;/b&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="wallet-row"&gt;
+</p>
+<p>
+                    &lt;span&gt;Bonus&lt;/span&gt;
+</p>
+<p>
+                    &lt;b id="bonusWallet"&gt;
+</p>
+<p>
+                        Rp 0
+</p>
+<p>
+                    &lt;/b&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="wallet-row"&gt;
+</p>
+<p>
+                    &lt;span&gt;Biaya operasional&lt;/span&gt;
+</p>
+<p>
+                    &lt;b id="operational"&gt;
+</p>
+<p>
+                        Rp 0
+</p>
+<p>
+                    &lt;/b&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- PROFILE --&gt;
+</p>
+<p>
+        &lt;div class="section"&gt;
+</p>
+<p>
+            &lt;div class="section-title"&gt;
+</p>
+<p>
+                &lt;h3&gt;👤 Profil Driver&lt;/h3&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div class="profile"&gt;
+</p>
+<p>
+                &lt;div class="profile-head"&gt;
+</p>
+<p>
+                    &lt;div class="profile-avatar"&gt;
+</p>
+<p>
+                        🧑
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="profile-info"&gt;
+</p>
+<p>
+                        &lt;b&gt;Driver Simulator&lt;/b&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            DriverGo Partner
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="profile-row"&gt;
+</p>
+<p>
+                    &lt;span&gt;Rating&lt;/span&gt;
+</p>
+<p>
+                    &lt;b id="profileRating"&gt;5.0 ⭐&lt;/b&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="profile-row"&gt;
+</p>
+<p>
+                    &lt;span&gt;Perjalanan&lt;/span&gt;
+</p>
+<p>
+                    &lt;b id="profileTrips"&gt;0&lt;/b&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="profile-row"&gt;
+</p>
+<p>
+                    &lt;span&gt;Status&lt;/span&gt;
+</p>
+<p>
+                    &lt;b id="profileStatus"&gt;Online&lt;/b&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+        &lt;!-- HISTORY --&gt;
+</p>
+<p>
+        &lt;div class="section"&gt;
+</p>
+<p>
+            &lt;div class="section-title"&gt;
+</p>
+<p>
+                &lt;h3&gt;🧾 Riwayat Perjalanan&lt;/h3&gt;
+</p>
+<p>
+                &lt;button
+</p>
+<p>
+                    onclick="clearHistory()"
+</p>
+<p>
+                    style="
+</p>
+<p>
+                        background:none;
+</p>
+<p>
+                        color:#dc2626;
+</p>
+<p>
+                        font-size:12px;
+</p>
+<p>
+                    "&gt;
+</p>
+<p>
+                    Hapus
+</p>
+<p>
+                &lt;/button&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+            &lt;div id="history"&gt;
+</p>
+<p>
+                &lt;div class="empty"&gt;
+</p>
+<p>
+                    Belum ada perjalanan.
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        &lt;/div&gt;
+</p>
+<p>
+    &lt;/div&gt;
+</p>
+<p>
+    &lt;/div&gt;
+</p>
+<p>
+    &lt;script&gt;
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       DATA GAME
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    let balance = 0;
+</p>
+<p>
+    let bonus = 0;
+</p>
+<p>
+    let operational = 0;
+</p>
+<p>
+    let totalOrders = 0;
+</p>
+<p>
+    let completedTrips = 0;
+</p>
+<p>
+    let totalDistance = 0;
+</p>
+<p>
+    let fuel = 100;
+</p>
+<p>
+    let condition = 100;
+</p>
+<p>
+    let rating = 5.0;
+</p>
+<p>
+    let online = true;
+</p>
+<p>
+    let currentOrder = null;
+</p>
+<p>
+    let history = [];
+</p>
+<p>
+    let missionBonusGiven = false;
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       DATA RANDOM
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    const names = [
+</p>
+<p>
+        "Andi",
+</p>
+<p>
+        "Budi",
+</p>
+<p>
+        "Citra",
+</p>
+<p>
+        "Dimas",
+</p>
+<p>
+        "Fajar",
+</p>
+<p>
+        "Rina",
+</p>
+<p>
+        "Salsa",
+</p>
+<p>
+        "Rizky",
+</p>
+<p>
+        "Nadia",
+</p>
+<p>
+        "Bayu",
+</p>
+<p>
+        "Dewi",
+</p>
+<p>
+        "Agus"
+</p>
+<p>
+    ];
+</p>
+<p>
+    const places = [
+</p>
+<p>
+        ["Mall Sukarame","Terminal Rajabasa"],
+</p>
+<p>
+        ["Pasar Bandar Lampung","Stasiun Tanjung Karang"],
+</p>
+<p>
+        ["Universitas Lampung","Mall Boemi Kedaton"],
+</p>
+<p>
+        ["Hotel Grand","Pusat Kota"],
+</p>
+<p>
+        ["Jl. Ahmad Yani","Jl. Diponegoro"],
+</p>
+<p>
+        ["Rumah Sakit","Mall Lampung"],
+</p>
+<p>
+        ["Perumahan Sukarame","Terminal Rajabasa"],
+</p>
+<p>
+        ["SPBU Sukarame","Stasiun Tanjung Karang"],
+</p>
+<p>
+        ["Bandar Lampung","Kedaton"],
+</p>
+<p>
+        ["Rajabasa","Sukarame"]
+</p>
+<p>
+    ];
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       HELPER
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function random(arr){
+</p>
+<p>
+        return arr[Math.floor(Math.random()*arr.length)];
+</p>
+<p>
+    }
+</p>
+<p>
+    function rupiah(num){
+</p>
+<p>
+        return "Rp " + Math.round(num).toLocaleString("id-ID");
+</p>
+<p>
+    }
+</p>
+<p>
+    function randomRating(){
+</p>
+<p>
+        return (4.7 + Math.random() * .3).toFixed(1);
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       TOAST
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function toast(title,text){
+</p>
+<p>
+        document.getElementById("toastTitle").textContent = title;
+</p>
+<p>
+        document.getElementById("toastText").textContent = text;
+</p>
+<p>
+        document.getElementById("toast").classList.add("show");
+</p>
+<p>
+        setTimeout(()=&gt;{
+</p>
+<p>
+            document.getElementById("toast").classList.remove("show");
+</p>
+<p>
+        },3000);
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       GENERATE ORDER
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function generateOrder(){
+</p>
+<p>
+        if(!online){
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "🔴 Driver Offline",
+</p>
+<p>
+                "Aktifkan status online terlebih dahulu."
+</p>
+<p>
+            );
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        if(currentOrder){
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "⚠️ Masih ada order",
+</p>
+<p>
+                "Selesaikan order sekarang terlebih dahulu."
+</p>
+<p>
+            );
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        if(fuel &lt; 10){
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "⛽ Bensin hampir habis",
+</p>
+<p>
+                "Isi bensin sebelum mengambil order."
+</p>
+<p>
+            );
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        if(condition &lt; 20){
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "🔧 Kendaraan bermasalah",
+</p>
+<p>
+                "Servis kendaraan terlebih dahulu."
+</p>
+<p>
+            );
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        const route = random(places);
+</p>
+<p>
+        const distance =
+</p>
+<p>
+            Math.floor(Math.random()*18)+2;
+</p>
+<p>
+        const duration =
+</p>
+<p>
+            Math.floor(distance*3 + Math.random()*10);
+</p>
+<p>
+        let price =
+</p>
+<p>
+            7000 +
+</p>
+<p>
+            distance*2500 +
+</p>
+<p>
+            Math.floor(Math.random()*7000);
+</p>
+<p>
+        const priority =
+</p>
+<p>
+            Math.random() &lt; .25;
+</p>
+<p>
+        if(priority){
+</p>
+<p>
+            price += 10000;
+</p>
+<p>
+        }
+</p>
+<p>
+        currentOrder = {
+</p>
+<p>
+            passenger:random(names),
+</p>
+<p>
+            pickup:route[0],
+</p>
+<p>
+            destination:route[1],
+</p>
+<p>
+            distance:distance,
+</p>
+<p>
+            duration:duration,
+</p>
+<p>
+            price:price,
+</p>
+<p>
+            payment:Math.random() &gt; .5
+</p>
+<p>
+                ? "Tunai"
+</p>
+<p>
+                : "QRIS",
+</p>
+<p>
+            priority:priority,
+</p>
+<p>
+            passengerRating:randomRating()
+</p>
+<p>
+        };
+</p>
+<p>
+        showOrder();
+</p>
+<p>
+        toast(
+</p>
+<p>
+            priority ? "🔥 ORDER PRIORITAS!" : "🔔 ORDER BARU!",
+</p>
+<p>
+            `${currentOrder.passenger} membutuhkan driver.`
+</p>
+<p>
+        );
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       SHOW ORDER
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function showOrder(){
+</p>
+<p>
+        const o = currentOrder;
+</p>
+<p>
+        document.getElementById("orderArea").innerHTML = `
+</p>
+<p>
+            &lt;div class="order"&gt;
+</p>
+<p>
+                &lt;div class="order-head"&gt;
+</p>
+<p>
+                    &lt;div&gt;
+</p>
+<p>
+                        &lt;h2&gt;
+</p>
+<p>
+                            ${o.priority ? "🔥 Order Prioritas" : "🔔 Order Masuk"}
+</p>
+<p>
+                        &lt;/h2&gt;
+</p>
+<p>
+                        ${
+</p>
+<p>
+                            o.priority
+</p>
+<p>
+                            ? `&lt;span class="priority"&gt;
+</p>
+<p>
+                                TARIF TINGGI
+</p>
+<p>
+                               &lt;/span&gt;`
+</p>
+<p>
+                            : ""
+</p>
+<p>
+                        }
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="price"&gt;
+</p>
+<p>
+                        ${rupiah(o.price)}
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="passenger"&gt;
+</p>
+<p>
+                    &lt;div class="avatar"&gt;
+</p>
+<p>
+                        👤
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div&gt;
+</p>
+<p>
+                        &lt;strong&gt;
+</p>
+<p>
+                            ${o.passenger}
+</p>
+<p>
+                        &lt;/strong&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            ⭐ ${o.passengerRating}
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="route"&gt;
+</p>
+<p>
+                    &lt;div class="location"&gt;
+</p>
+<p>
+                        &lt;span&gt;
+</p>
+<p>
+                            JEMPUT
+</p>
+<p>
+                        &lt;/span&gt;
+</p>
+<p>
+                        &lt;p&gt;
+</p>
+<p>
+                            ${o.pickup}
+</p>
+<p>
+                        &lt;/p&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="location"&gt;
+</p>
+<p>
+                        &lt;span&gt;
+</p>
+<p>
+                            TUJUAN
+</p>
+<p>
+                        &lt;/span&gt;
+</p>
+<p>
+                        &lt;p&gt;
+</p>
+<p>
+                            ${o.destination}
+</p>
+<p>
+                        &lt;/p&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="details"&gt;
+</p>
+<p>
+                    &lt;div class="detail"&gt;
+</p>
+<p>
+                        &lt;b&gt;
+</p>
+<p>
+                            ${o.distance} km
+</p>
+<p>
+                        &lt;/b&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            JARAK
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="detail"&gt;
+</p>
+<p>
+                        &lt;b&gt;
+</p>
+<p>
+                            ${o.duration} mnt
+</p>
+<p>
+                        &lt;/b&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            ESTIMASI
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="detail"&gt;
+</p>
+<p>
+                        &lt;b&gt;
+</p>
+<p>
+                            ${o.payment}
+</p>
+<p>
+                        &lt;/b&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            BAYAR
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;button
+</p>
+<p>
+                    class="main-btn"
+</p>
+<p>
+                    onclick="acceptOrder()"&gt;
+</p>
+<p>
+                    ✅ TERIMA ORDER
+</p>
+<p>
+                &lt;/button&gt;
+</p>
+<p>
+                &lt;button
+</p>
+<p>
+                    class="reject"
+</p>
+<p>
+                    onclick="rejectOrder()"&gt;
+</p>
+<p>
+                    ❌ TOLAK
+</p>
+<p>
+                &lt;/button&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        `;
+</p>
+<p>
+        document.getElementById("pickupMarker").style.display="block";
+</p>
+<p>
+        document.getElementById("destMarker").style.display="block";
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       ACCEPT
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function acceptOrder(){
+</p>
+<p>
+        if(!currentOrder) return;
+</p>
+<p>
+        totalOrders++;
+</p>
+<p>
+        document.getElementById("orderArea")
+</p>
+<p>
+            .classList.add("hidden");
+</p>
+<p>
+        document.getElementById("statusArea")
+</p>
+<p>
+            .classList.remove("hidden");
+</p>
+<p>
+        renderStatus("pickup");
+</p>
+<p>
+        toast(
+</p>
+<p>
+            "🚗 Order diterima",
+</p>
+<p>
+            "Menuju lokasi penjemputan."
+</p>
+<p>
+        );
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       STATUS
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function renderStatus(stage){
+</p>
+<p>
+        const o = currentOrder;
+</p>
+<p>
+        if(stage === "pickup"){
+</p>
+<p>
+            document.getElementById("statusArea").innerHTML = `
+</p>
+<p>
+                &lt;div class="status-box"&gt;
+</p>
+<p>
+                    🚗 Menuju lokasi penjemputan...
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="order"&gt;
+</p>
+<p>
+                    &lt;div class="order-head"&gt;
+</p>
+<p>
+                        &lt;h2&gt;
+</p>
+<p>
+                            🚗 Menuju Penumpang
+</p>
+<p>
+                        &lt;/h2&gt;
+</p>
+<p>
+                        &lt;div class="price"&gt;
+</p>
+<p>
+                            ${rupiah(o.price)}
+</p>
+<p>
+                        &lt;/div&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="route"&gt;
+</p>
+<p>
+                        &lt;div class="location"&gt;
+</p>
+<p>
+                            &lt;span&gt;
+</p>
+<p>
+                                JEMPUT
+</p>
+<p>
+                            &lt;/span&gt;
+</p>
+<p>
+                            &lt;p&gt;
+</p>
+<p>
+                                ${o.pickup}
+</p>
+<p>
+                            &lt;/p&gt;
+</p>
+<p>
+                        &lt;/div&gt;
+</p>
+<p>
+                        &lt;div class="location"&gt;
+</p>
+<p>
+                            &lt;span&gt;
+</p>
+<p>
+                                TUJUAN
+</p>
+<p>
+                            &lt;/span&gt;
+</p>
+<p>
+                            &lt;p&gt;
+</p>
+<p>
+                                ${o.destination}
+</p>
+<p>
+                            &lt;/p&gt;
+</p>
+<p>
+                        &lt;/div&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;button
+</p>
+<p>
+                        class="main-btn"
+</p>
+<p>
+                        onclick="pickupPassenger()"&gt;
+</p>
+<p>
+                        📍 SUDAH SAMPAI
+</p>
+<p>
+                    &lt;/button&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            `;
+</p>
+<p>
+        }
+</p>
+<p>
+        if(stage === "ride"){
+</p>
+<p>
+            document.getElementById("statusArea").innerHTML = `
+</p>
+<p>
+                &lt;div class="status-box"&gt;
+</p>
+<p>
+                    👤 Penumpang sudah dijemput
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;div class="order"&gt;
+</p>
+<p>
+                    &lt;div class="order-head"&gt;
+</p>
+<p>
+                        &lt;h2&gt;
+</p>
+<p>
+                            🚕 Perjalanan
+</p>
+<p>
+                        &lt;/h2&gt;
+</p>
+<p>
+                        &lt;div class="price"&gt;
+</p>
+<p>
+                            ${rupiah(o.price)}
+</p>
+<p>
+                        &lt;/div&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="route"&gt;
+</p>
+<p>
+                        &lt;div class="location"&gt;
+</p>
+<p>
+                            &lt;span&gt;
+</p>
+<p>
+                                DARI
+</p>
+<p>
+                            &lt;/span&gt;
+</p>
+<p>
+                            &lt;p&gt;
+</p>
+<p>
+                                ${o.pickup}
+</p>
+<p>
+                            &lt;/p&gt;
+</p>
+<p>
+                        &lt;/div&gt;
+</p>
+<p>
+                        &lt;div class="location"&gt;
+</p>
+<p>
+                            &lt;span&gt;
+</p>
+<p>
+                                MENUJU
+</p>
+<p>
+                            &lt;/span&gt;
+</p>
+<p>
+                            &lt;p&gt;
+</p>
+<p>
+                                ${o.destination}
+</p>
+<p>
+                            &lt;/p&gt;
+</p>
+<p>
+                        &lt;/div&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="status-box"&gt;
+</p>
+<p>
+                        🛣️ Sedang menuju tujuan...
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;button
+</p>
+<p>
+                        class="main-btn"
+</p>
+<p>
+                        onclick="finishTrip()"&gt;
+</p>
+<p>
+                        🏁 SELESAIKAN PERJALANAN
+</p>
+<p>
+                    &lt;/button&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            `;
+</p>
+<p>
+        }
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       PICKUP
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function pickupPassenger(){
+</p>
+<p>
+        renderStatus("ride");
+</p>
+<p>
+        toast(
+</p>
+<p>
+            "👤 Penumpang dijemput",
+</p>
+<p>
+            "Silakan antar ke tujuan."
+</p>
+<p>
+        );
+</p>
+<p>
+        animateDriver();
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       FINISH
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function finishTrip(){
+</p>
+<p>
+        if(!currentOrder) return;
+</p>
+<p>
+        const o = currentOrder;
+</p>
+<p>
+        const fuelUsed =
+</p>
+<p>
+            Math.max(2,Math.ceil(o.distance/2));
+</p>
+<p>
+        const conditionUsed =
+</p>
+<p>
+            Math.max(1,Math.ceil(o.distance/5));
+</p>
+<p>
+        fuel -= fuelUsed;
+</p>
+<p>
+        condition -= conditionUsed;
+</p>
+<p>
+        if(fuel &lt; 0) fuel=0;
+</p>
+<p>
+        if(condition &lt; 0) condition=0;
+</p>
+<p>
+        const fuelCost =
+</p>
+<p>
+            fuelUsed * 500;
+</p>
+<p>
+        operational += fuelCost;
+</p>
+<p>
+        balance += o.price;
+</p>
+<p>
+        completedTrips++;
+</p>
+<p>
+        totalDistance += o.distance;
+</p>
+<p>
+        const tripRating =
+</p>
+<p>
+            parseFloat(o.passengerRating);
+</p>
+<p>
+        rating =
+</p>
+<p>
+            ((rating*(completedTrips-1))+tripRating)
+</p>
+<p>
+            /completedTrips;
+</p>
+<p>
+        rating =
+</p>
+<p>
+            Math.min(5,Math.max(1,rating));
+</p>
+<p>
+        history.unshift({
+</p>
+<p>
+            passenger:o.passenger,
+</p>
+<p>
+            route:o.pickup+" → "+o.destination,
+</p>
+<p>
+            price:o.price,
+</p>
+<p>
+            rating:tripRating,
+</p>
+<p>
+            distance:o.distance
+</p>
+<p>
+        });
+</p>
+<p>
+        if(completedTrips &gt;= 5 &amp;&amp; !missionBonusGiven){
+</p>
+<p>
+            bonus += 25000;
+</p>
+<p>
+            balance += 25000;
+</p>
+<p>
+            missionBonusGiven=true;
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "🏆 Misi selesai!",
+</p>
+<p>
+                "Bonus Rp 25.000 masuk."
+</p>
+<p>
+            );
+</p>
+<p>
+        }
+</p>
+<p>
+        currentOrder=null;
+</p>
+<p>
+        document.getElementById("statusArea")
+</p>
+<p>
+            .classList.add("hidden");
+</p>
+<p>
+        document.getElementById("orderArea")
+</p>
+<p>
+            .classList.remove("hidden");
+</p>
+<p>
+        renderEmptyOrder();
+</p>
+<p>
+        updateUI();
+</p>
+<p>
+        renderHistory();
+</p>
+<p>
+        toast(
+</p>
+<p>
+            "🏁 Perjalanan selesai",
+</p>
+<p>
+            `Pendapatan ${rupiah(o.price)}`
+</p>
+<p>
+        );
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       EMPTY ORDER
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function renderEmptyOrder(){
+</p>
+<p>
+        document.getElementById("orderArea").innerHTML=`
+</p>
+<p>
+            &lt;div class="order"&gt;
+</p>
+<p>
+                &lt;div class="order-head"&gt;
+</p>
+<p>
+                    &lt;div&gt;
+</p>
+<p>
+                        &lt;h2&gt;
+</p>
+<p>
+                            🔔 Menunggu Order
+</p>
+<p>
+                        &lt;/h2&gt;
+</p>
+<p>
+                        &lt;small style="color:var(--muted);"&gt;
+</p>
+<p>
+                            Siap menerima penumpang
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+                &lt;button
+</p>
+<p>
+                    class="main-btn"
+</p>
+<p>
+                    onclick="generateOrder()"&gt;
+</p>
+<p>
+                    📲 CARI ORDER
+</p>
+<p>
+                &lt;/button&gt;
+</p>
+<p>
+            &lt;/div&gt;
+</p>
+<p>
+        `;
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       REJECT
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function rejectOrder(){
+</p>
+<p>
+        if(!currentOrder) return;
+</p>
+<p>
+        toast(
+</p>
+<p>
+            "❌ Order ditolak",
+</p>
+<p>
+            "Mencari order berikutnya..."
+</p>
+<p>
+        );
+</p>
+<p>
+        currentOrder=null;
+</p>
+<p>
+        renderEmptyOrder();
+</p>
+<p>
+        setTimeout(()=&gt;{
+</p>
+<p>
+            if(online){
+</p>
+<p>
+                generateOrder();
+</p>
+<p>
+            }
+</p>
+<p>
+        },1500);
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       UPDATE UI
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function updateUI(){
+</p>
+<p>
+        document.getElementById("balance")
+</p>
+<p>
+            .textContent=rupiah(balance);
+</p>
+<p>
+        document.getElementById("wallet")
+</p>
+<p>
+            .textContent=rupiah(balance);
+</p>
+<p>
+        document.getElementById("bonusWallet")
+</p>
+<p>
+            .textContent=rupiah(bonus);
+</p>
+<p>
+        document.getElementById("operational")
+</p>
+<p>
+            .textContent=rupiah(operational);
+</p>
+<p>
+        document.getElementById("totalOrders")
+</p>
+<p>
+            .textContent=totalOrders;
+</p>
+<p>
+        document.getElementById("totalDistance")
+</p>
+<p>
+            .textContent=totalDistance+" km";
+</p>
+<p>
+        document.getElementById("rating")
+</p>
+<p>
+            .textContent=rating.toFixed(1)+" ⭐";
+</p>
+<p>
+        document.getElementById("profileRating")
+</p>
+<p>
+            .textContent=rating.toFixed(1)+" ⭐";
+</p>
+<p>
+        document.getElementById("profileTrips")
+</p>
+<p>
+            .textContent=completedTrips;
+</p>
+<p>
+        document.getElementById("fuelBar")
+</p>
+<p>
+            .style.width=fuel+"%";
+</p>
+<p>
+        document.getElementById("conditionBar")
+</p>
+<p>
+            .style.width=condition+"%";
+</p>
+<p>
+        document.getElementById("conditionText")
+</p>
+<p>
+            .textContent=Math.round(condition)+"%";
+</p>
+<p>
+        const progress =
+</p>
+<p>
+            Math.min(100,(completedTrips/5)*100);
+</p>
+<p>
+        document.getElementById("missionProgress")
+</p>
+<p>
+            .style.width=progress+"%";
+</p>
+<p>
+        document.getElementById("missionCount")
+</p>
+<p>
+            .textContent=Math.min(completedTrips,5)+"/5";
+</p>
+<p>
+        if(fuel &lt; 25){
+</p>
+<p>
+            document.getElementById("fuelBar").style.background="#dc2626";
+</p>
+<p>
+        }else if(fuel &lt; 50){
+</p>
+<p>
+            document.getElementById("fuelBar").style.background="#f59e0b";
+</p>
+<p>
+        }else{
+</p>
+<p>
+            document.getElementById("fuelBar").style.background="#16a34a";
+</p>
+<p>
+        }
+</p>
+<p>
+        if(condition &lt; 25){
+</p>
+<p>
+            document.getElementById("conditionBar").style.background="#dc2626";
+</p>
+<p>
+        }else if(condition &lt; 50){
+</p>
+<p>
+            document.getElementById("conditionBar").style.background="#f59e0b";
+</p>
+<p>
+        }else{
+</p>
+<p>
+            document.getElementById("conditionBar").style.background="#2563eb";
+</p>
+<p>
+        }
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       SERVICE
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function serviceCar(){
+</p>
+<p>
+        if(condition &gt;= 100){
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "🔧 Kendaraan masih sehat",
+</p>
+<p>
+                "Belum membutuhkan servis."
+</p>
+<p>
+            );
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        const cost=15000;
+</p>
+<p>
+        if(balance &lt; cost){
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "💸 Saldo tidak cukup",
+</p>
+<p>
+                "Biaya servis Rp 15.000."
+</p>
+<p>
+            );
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        balance-=cost;
+</p>
+<p>
+        operational+=cost;
+</p>
+<p>
+        condition=100;
+</p>
+<p>
+        updateUI();
+</p>
+<p>
+        toast(
+</p>
+<p>
+            "🔧 Servis selesai",
+</p>
+<p>
+            "Kondisi kendaraan kembali 100%."
+</p>
+<p>
+        );
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       ONLINE OFFLINE
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function toggleOnline(){
+</p>
+<p>
+        online=!online;
+</p>
+<p>
+        const status=
+</p>
+<p>
+            document.getElementById("onlineStatus");
+</p>
+<p>
+        const profileStatus=
+</p>
+<p>
+            document.getElementById("profileStatus");
+</p>
+<p>
+        if(online){
+</p>
+<p>
+            status.textContent="● ONLINE";
+</p>
+<p>
+            status.classList.remove("status-offline");
+</p>
+<p>
+            profileStatus.textContent="Online";
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "🟢 Driver Online",
+</p>
+<p>
+                "Siap menerima order."
+</p>
+<p>
+            );
+</p>
+<p>
+        }else{
+</p>
+<p>
+            status.textContent="● OFFLINE";
+</p>
+<p>
+            status.classList.add("status-offline");
+</p>
+<p>
+            profileStatus.textContent="Offline";
+</p>
+<p>
+            toast(
+</p>
+<p>
+                "🔴 Driver Offline",
+</p>
+<p>
+                "Order baru tidak akan masuk."
+</p>
+<p>
+            );
+</p>
+<p>
+        }
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       DARK MODE
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function toggleDark(){
+</p>
+<p>
+        document.body.classList.toggle("dark");
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       HISTORY
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function renderHistory(){
+</p>
+<p>
+        const container=
+</p>
+<p>
+            document.getElementById("history");
+</p>
+<p>
+        if(history.length===0){
+</p>
+<p>
+            container.innerHTML=`
+</p>
+<p>
+                &lt;div class="empty"&gt;
+</p>
+<p>
+                    Belum ada perjalanan.
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            `;
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        container.innerHTML=
+</p>
+<p>
+            history.map((item,index)=&gt;`
+</p>
+<p>
+                &lt;div class="history-item"&gt;
+</p>
+<p>
+                    &lt;div&gt;
+</p>
+<p>
+                        &lt;b&gt;
+</p>
+<p>
+                            ${item.passenger}
+</p>
+<p>
+                        &lt;/b&gt;
+</p>
+<p>
+                        &lt;br&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            ${item.route}
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                        &lt;br&gt;
+</p>
+<p>
+                        &lt;small&gt;
+</p>
+<p>
+                            ${item.distance} km ·
+</p>
+<p>
+                            ⭐ ${item.rating}
+</p>
+<p>
+                        &lt;/small&gt;
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                    &lt;div class="history-price"&gt;
+</p>
+<p>
+                        +${rupiah(item.price)}
+</p>
+<p>
+                    &lt;/div&gt;
+</p>
+<p>
+                &lt;/div&gt;
+</p>
+<p>
+            `).join("");
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       CLEAR HISTORY
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function clearHistory(){
+</p>
+<p>
+        if(history.length===0) return;
+</p>
+<p>
+        if(!confirm("Hapus semua riwayat perjalanan?")){
+</p>
+<p>
+            return;
+</p>
+<p>
+        }
+</p>
+<p>
+        history=[];
+</p>
+<p>
+        renderHistory();
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       DRIVER ANIMATION
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function animateDriver(){
+</p>
+<p>
+        const marker=
+</p>
+<p>
+            document.getElementById("driverMarker");
+</p>
+<p>
+        marker.animate(
+</p>
+<p>
+            [
+</p>
+<p>
+                {
+</p>
+<p>
+                    left:"43%",
+</p>
+<p>
+                    top:"52%"
+</p>
+<p>
+                },
+</p>
+<p>
+                {
+</p>
+<p>
+                    left:"28%",
+</p>
+<p>
+                    top:"37%"
+</p>
+<p>
+                },
+</p>
+<p>
+                {
+</p>
+<p>
+                    left:"17%",
+</p>
+<p>
+                    top:"25%"
+</p>
+<p>
+                }
+</p>
+<p>
+            ],
+</p>
+<p>
+            {
+</p>
+<p>
+                duration:2500,
+</p>
+<p>
+                fill:"forwards"
+</p>
+<p>
+            }
+</p>
+<p>
+        );
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       RANDOM ORDER AUTO
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    let autoOrderTimer=null;
+</p>
+<p>
+    function startAutoOrder(){
+</p>
+<p>
+        clearInterval(autoOrderTimer);
+</p>
+<p>
+        autoOrderTimer=setInterval(()=&gt;{
+</p>
+<p>
+            if(
+</p>
+<p>
+                online &amp;&amp;
+</p>
+<p>
+                !currentOrder &amp;&amp;
+</p>
+<p>
+                Math.random() &lt; .65
+</p>
+<p>
+            ){
+</p>
+<p>
+                generateOrder();
+</p>
+<p>
+            }
+</p>
+<p>
+        },12000);
+</p>
+<p>
+    }
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       INIT
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    updateUI();
+</p>
+<p>
+    renderHistory();
+</p>
+<p>
+    startAutoOrder();
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       SAVE LOCAL STORAGE
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    function saveGame(){
+</p>
+<p>
+        localStorage.setItem(
+</p>
+<p>
+            "drivergoSave",
+</p>
+<p>
+            JSON.stringify({
+</p>
+<p>
+                balance,
+</p>
+<p>
+                bonus,
+</p>
+<p>
+                operational,
+</p>
+<p>
+                totalOrders,
+</p>
+<p>
+                completedTrips,
+</p>
+<p>
+                totalDistance,
+</p>
+<p>
+                fuel,
+</p>
+<p>
+                condition,
+</p>
+<p>
+                rating,
+</p>
+<p>
+                history,
+</p>
+<p>
+                missionBonusGiven
+</p>
+<p>
+            })
+</p>
+<p>
+        );
+</p>
+<p>
+    }
+</p>
+<p>
+    function loadGame(){
+</p>
+<p>
+        const data=
+</p>
+<p>
+            localStorage.getItem("drivergoSave");
+</p>
+<p>
+        if(!data) return;
+</p>
+<p>
+        try{
+</p>
+<p>
+            const d=JSON.parse(data);
+</p>
+<p>
+            balance=d.balance||0;
+</p>
+<p>
+            bonus=d.bonus||0;
+</p>
+<p>
+            operational=d.operational||0;
+</p>
+<p>
+            totalOrders=d.totalOrders||0;
+</p>
+<p>
+            completedTrips=d.completedTrips||0;
+</p>
+<p>
+            totalDistance=d.totalDistance||0;
+</p>
+<p>
+            fuel=d.fuel ?? 100;
+</p>
+<p>
+            condition=d.condition ?? 100;
+</p>
+<p>
+            rating=d.rating||5;
+</p>
+<p>
+            history=d.history||[];
+</p>
+<p>
+            missionBonusGiven=
+</p>
+<p>
+                d.missionBonusGiven||false;
+</p>
+<p>
+        }catch(e){
+</p>
+<p>
+            console.log("Save rusak");
+</p>
+<p>
+        }
+</p>
+<p>
+        updateUI();
+</p>
+<p>
+        renderHistory();
+</p>
+<p>
+    }
+</p>
+<p>
+    setInterval(saveGame,3000);
+</p>
+<p>
+    loadGame();
+</p>
+<p>
+    /* =========================
+</p>
+<p>
+       WELCOME
+</p>
+<p>
+    ========================= */
+</p>
+<p>
+    setTimeout(()=&gt;{
+</p>
+<p>
+        toast(
+</p>
+<p>
+            "👋 Selamat datang!",
+</p>
+<p>
+            "DriverGo Simulator siap dimainkan."
+</p>
+<p>
+        );
+</p>
+<p>
+    },800);
+</p>
+<p>
+    &lt;/script&gt;
+</p>
+<p>
+    &lt;/body&gt;
+</p>
+<p>
+    &lt;/html&gt;
+</p>
